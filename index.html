@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free TikTok Boosting</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #f5f7fa, #c3cfe2);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 20px;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+
+  .page {
+    flex: 1;
+    display: none;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .active {
+    display: block;
+  }
+
+  .notice-box {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    line-height: 1.7;
+  }
+
+  .notice-box h2 {
+    color: #2575fc;
+    text-align: center;
+  }
+
+  .highlight {
+    color: #ff5252;
+    font-weight: 600;
+  }
+
+  .ad-progress {
+    margin-top: 15px;
+    font-size: 16px;
+  }
+
+  .ad-button {
+    background: #00c853;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    transition: 0.3s;
+  }
+
+  .ad-button:active {
+    transform: scale(0.95);
+  }
+
+  .locked {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .timer {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff5252;
+    margin-top: 15px;
+    text-align: center;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    background: white;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    padding: 10px 0;
+  }
+
+  .nav-btn {
+    flex: 1;
+    text-align: center;
+    color: #888;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .nav-btn.active {
+    color: #2575fc;
+  }
+
+  .link-btn {
+    display: inline-block;
+    background: #2575fc;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    margin-top: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+
+  #adContainer {
+    margin-top: 18px;
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .small-note {
+    font-size: 13px;
+    color: #666;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>🎁 Free TikTok Boosting</header>
+
+<!-- Home Page -->
+<div id="home" class="page active">
+  <div class="notice-box">
+    <h2>📢 গুরুত্বপূর্ণ নোটিশ</h2>
+    <p>আপনাকে অবশ্যই <span class="highlight">১০টি অ্যাড</span> দেখতে হবে।</p>
+    <p>👉 ১০টি অ্যাড দেখলে আপনি পাবেন <b>১০০ পয়েন্ট</b>।</p>
+    <p>⏱️ ১০০ পয়েন্টে আপনি <b>১ ঘন্টা ৩০ মিনিট</b> ফ্রি TikTok Boosting চালাতে পারবেন।</p>
+    <p>📢 সর্বশেষ আপডেট পেতে আমাদের টেলিগ্রাম চ্যানেলে যুক্ত থাকুন:</p>
+    <a href="https://t.me/arafatnxt" target="_blank" class="link-btn">📲 Join Telegram Channel</a>
+  </div>
+</div>
+
+<!-- Boosting Page -->
+<div id="coins" class="page">
+  <h2>🚀 Free TikTok Boosting</h2>
+  <div id="boostStatus">
+    <p>🔒 আনলক করার জন্য আগে ১০টি অ্যাড দেখুন।</p>
+  </div>
+  <div id="timer" class="timer"></div>
+</div>
+
+<!-- Earn Page -->
+<div id="earn" class="page">
+  <h2>🎬 Earn Coins by Watching Ads</h2>
+  <p>প্রতিটি অ্যাড দেখলে আপনি পাবেন ১০ পয়েন্ট।</p>
+  <p>১০টি অ্যাড শেষে আনলক হবে <b>Free TikTok Boosting</b>।</p>
+
+  <div class="ad-progress" id="progress">দেখেছেন: 0/10 অ্যাড</div>
+
+  <button id="watchAd" class="ad-button">🎥 অ্যাড দেখুন</button>
+
+  <div id="adContainer"></div>
+  <div class="small-note">অ্যাড যদি না আসে, Telegram Mini App-এ খুলে চেষ্টা করুন।</div>
+
+  <div id="message" style="margin-top:15px;color:#2575fc;font-weight:bold;"></div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+  <div class="nav-btn active" onclick="showPage('home', this)">🏠 হোম</div>
+  <div class="nav-btn" onclick="showPage('coins', this)">🚀 Boosting</div>
+  <div class="nav-btn" onclick="showPage('earn', this)">🎬 Earn</div>
+</div>
+
+<script>
+  let adsWatched = 0;
+  const progressEl = document.getElementById('progress');
+  const watchAdBtn = document.getElementById('watchAd');
+  const messageEl = document.getElementById('message');
+  const boostStatus = document.getElementById('boostStatus');
+  const adContainer = document.getElementById('adContainer');
+
+  function showPage(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function injectAdScript() {
+    adContainer.innerHTML = '';
+    const s = document.createElement('script');
+    s.src = '//libtl.com/sdk.js';
+    s.setAttribute('data-zone', '10172531');
+    s.setAttribute('data-sdk', 'show_10172531');
+    adContainer.appendChild(s);
+    messageEl.textContent = '🔄 অ্যাড লোড হচ্ছে — একটু অপেক্ষা করুন...';
+    setTimeout(() => { messageEl.textContent = ''; }, 5000);
+  }
+
+  watchAdBtn.addEventListener('click', () => {
+    injectAdScript();
+    if (adsWatched < 10) {
+      adsWatched++;
+      progressEl.textContent = `দেখেছেন: ${adsWatched}/10 অ্যাড`;
+      if (adsWatched === 10) {
+        messageEl.innerHTML = "✅ সব অ্যাড দেখা সম্পন্ন! এখন Boosting পেজে যান।";
+        boostStatus.innerHTML = `
+          <div style="text-align:center; background:#e8f5e9; padding:15px; border-radius:15px;">
+            <h3>✅ আনলক হয়েছে!</h3>
+            <a href="https://zefoy.com/" target="_blank" class="link-btn">🚀 Boosting শুরু করুন</a>
+          </div>`;
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
